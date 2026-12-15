@@ -1,4 +1,4 @@
-import socket  # noqa: F401
+import socket
 
 
 def main():
@@ -8,7 +8,16 @@ def main():
     # Uncomment the code below to pass the first stage
     #
     server_socket = socket.create_server(("localhost", 6379), reuse_port=True)
-    server_socket.accept() # wait for client
+
+    # socket_object, client address & port
+    connection, address = server_socket.accept() # wait for client
+
+    if connection:
+        connection.sendall(ping_response())
+
+
+def ping_response():
+    return b'+PONG\r\n'
 
 
 if __name__ == "__main__":
