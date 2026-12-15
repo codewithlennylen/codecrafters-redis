@@ -13,7 +13,21 @@ def main():
     connection, address = server_socket.accept() # wait for client
 
     if connection:
-        connection.sendall(ping_response())
+        # connection.sendall(ping_response())
+        client_data = str(connection.recv(1024))
+        print(f'client_data: {client_data}')
+
+        while client_data:
+
+            commands = client_data.split('\n')
+            print(f'commands: {commands}')
+            for command in commands:
+                print(f'command: {command}')
+                
+                if "PING" in str(command):
+                    connection.sendall(ping_response())
+
+            client_data =  str(connection.recv(1024))
 
 
 def ping_response():
