@@ -15,7 +15,7 @@ def main():
     if connection:
         # connection.sendall(ping_response())
         client_data = str(connection.recv(1024))
-        print(f'client_data: {client_data}')
+        print(f'\nclient_data: {client_data}')
 
         while client_data:
 
@@ -28,7 +28,7 @@ def main():
                     connection.sendall(ping_response())
 
             client_data =  str(connection.recv(1024))
-            print(f'refreshed client_data: {client_data}')
+            print(f'\nrefreshed client_data: {client_data}')
 
 
 def ping_response():
