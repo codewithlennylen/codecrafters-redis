@@ -27,11 +27,13 @@ def handle_connection(connection):
         while client_data:
 
             parsed_message = parse_RESP(client_data)
-            response = echo_response(parsed_message)
-            pong = ping_response(parsed_message)
+            # response = echo_response(parsed_message)
+            # pong = ping_response(parsed_message)
+
+            response = action_parser(parsed_message)
 
             connection.sendall(response)
-            connection.sendall(pong)
+            # connection.sendall(pong)
 
 
             
@@ -93,16 +95,21 @@ def encode_RESP(message: str):
     return bulk_string
 
 
+def action_parser(parsed_message: list[str]):
 
-# def action_parser(parsed_message: list[str]):
+    # Created as a future need
 
-#     # Created as a future need
+    # dirty implementation meant to serve as a placeholder for now
+    for message in parsed_message:
+        if 'ECHO' in message:
+            print('ECHO found in parsed message')
+            echo_response(parsed_message)
+        elif 'PING' in message:
+            print('PING found in parsed message')
+            ping_response(parsed_message)
 
-#     # dirty implementation meant to serve as a placeholder for now
-#     for message in parsed_message:
-#         if 'ECHO' in parsed_message:
-#             print('ECHO found in parsed message')
-#             echo_response(parsed_message)
+
+
 
 def echo_response(parsed_message: list[str]):
     print(f'echo response: {parsed_message}')
@@ -124,14 +131,18 @@ def ping_response(parsed_message: list[str]):
         print(f'command: {command}')
 
         if "PING" in str(command):
+            print(b'+PONG\r\n')
             return b'+PONG\r\n'
 
 
 if __name__ == "__main__":
     main()
     # message = '*2\r\n$5\r\necho\r\n$5\r\nworld\r\n'
+    # message = '"*1\r\n$4\r\nPING\r\n"'
 
     # parsed_message = parse_RESP(message)
 
-    # echo_response(parsed_message)
+    # # echo_response(parsed_message)
+    # # ping_response(parsed_message)
+    # action_parser(parsed_message)
 
