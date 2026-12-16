@@ -10,26 +10,27 @@ def main():
     #
     server_socket = socket.create_server(("localhost", 6379), reuse_port=True)
 
-    # socket_object, client address & port
-    connection, address = server_socket.accept() # wait for client
+    while True:
+        # socket_object, client address & port
+        connection, address = server_socket.accept() # wait for client
 
-    if connection:
-        # connection.sendall(ping_response())
-        client_data = str(connection.recv(1024))
-        print(f'\nclient_data: {client_data}')
+        if connection:
+            # connection.sendall(ping_response())
+            client_data = str(connection.recv(1024))
+            print(f'\nclient_data: {client_data}')
 
-        while client_data:
+            while client_data:
 
-            commands = client_data.split('\\n')
-            print(f'commands: {commands}')
-            for command in commands:
-                print(f'command: {command}')
+                commands = client_data.split('\\n')
+                print(f'commands: {commands}')
+                for command in commands:
+                    print(f'command: {command}')
 
-                if "PING" in str(command):
-                    connection.sendall(ping_response())
+                    if "PING" in str(command):
+                        connection.sendall(ping_response())
 
-            client_data =  str(connection.recv(1024))
-            print(f'\nrefreshed client_data: {client_data}')
+                client_data =  str(connection.recv(1024))
+                print(f'\nrefreshed client_data: {client_data}')
 
 
 def ping_response():
