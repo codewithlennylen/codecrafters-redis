@@ -21,21 +21,104 @@ def main():
 def handle_connection(connection):
     if connection:
         # connection.sendall(ping_response())
-        client_data = str(connection.recv(1024))
+        client_data = connection.recv(1024).decode()
         print(f'\nclient_data: {client_data}')
 
         while client_data:
 
-            commands = client_data.split('\\n')
-            print(f'commands: {commands}')
-            for command in commands:
-                print(f'command: {command}')
+            parsed_message = parse_RESP(client_data)
+            response = echo_response(parsed_message)
 
-                if "PING" in str(command):
-                    connection.sendall(ping_response())
+            connection.sendall(response)
+
+
+            # commands = client_data.split('\\n')
+            # print(f'commands: {commands}')
+            # for command in commands:
+            #     print(f'command: {command}')
+
+            #     if "PING" in str(command):
+            #         connection.sendall(ping_response())
 
             client_data =  str(connection.recv(1024))
             print(f'\nrefreshed client_data: {client_data}')
+
+def parse_RESP(message: str) -> list[str]:
+    """Parses a RESP Array and returns the elements within the RESP Array
+
+    Args:
+        message (str): RESP Array containing bulk strings
+
+    Returns:
+        list[str]: List containing human-readable items
+    """
+
+
+    # RESP Array -> https://redis.io/docs/latest/develop/reference/protocol-spec/#arrays
+    # *<number-of-elements>\r\n<element-1>...<element-n>
+    # hello world
+    # *2\r\n$5\r\nhello\r\n$5\r\nworld\r\n
+
+    # Bulk Strings -> https://redis.io/docs/latest/develop/reference/protocol-spec/#bulk-strings
+    # $<length>\r\n<data>\r\n
+    # $5\r\nhello\r\n
+
+    RESP_elements = []
+
+    message_elements = message.split('\r\n')
+    # print(message)
+    # print(message_elements)
+
+    for i in message_elements:
+
+        # Filter out RESP characters and empty strings
+        if ("*" in i or '$' in i) or not i:
+            continue
+        RESP_elements.append(i)
+
+
+    print(RESP_elements)
+    return RESP_elements
+
+
+def encode_RESP(message: str):
+    # b'+PONG\r\n'
+
+    # Bulk Strings -> https://redis.io/docs/latest/develop/reference/protocol-spec/#bulk-strings
+    # $<length>\r\n<data>\r\n
+    # $5\r\nhello\r\n
+
+    length = len(message)
+
+    bulk_string = f'${length}\r\n{message}\r\n'.encode()
+
+    print('Bulk_String:')
+    print(repr(bulk_string))
+    return bulk_string
+
+
+
+# def action_parser(parsed_message: list[str]):
+
+#     # Created as a future need
+
+#     # dirty implementation meant to serve as a placeholder for now
+#     for message in parsed_message:
+#         if 'ECHO' in parsed_message:
+#             print('ECHO found in parsed message')
+#             echo_response(parsed_message)
+
+def echo_response(parsed_message: list[str]):
+    for message in parsed_message:
+        if message.lower() == 'echo':
+            continue
+
+        print(message)
+
+        encoded_message = encode_RESP(message)
+
+        return encoded_message
+        
 
 
 def ping_response():
@@ -43,4 +126,10 @@ def ping_response():
 
 
 if __name__ == "__main__":
-    main()
+    # main()
+    message = '*2\r\n$5\r\necho\r\n$5\r\nworld\r\n'
+
+    parsed_message = parse_RESP(message)
+
+    echo_response(parsed_message)
+
