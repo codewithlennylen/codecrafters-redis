@@ -28,17 +28,13 @@ def handle_connection(connection):
 
             parsed_message = parse_RESP(client_data)
             response = echo_response(parsed_message)
+            pong = ping_response(parsed_message)
 
             connection.sendall(response)
+            connection.sendall(pong)
 
 
-            # commands = client_data.split('\\n')
-            # print(f'commands: {commands}')
-            # for command in commands:
-            #     print(f'command: {command}')
-
-            #     if "PING" in str(command):
-            #         connection.sendall(ping_response())
+            
 
             client_data =  str(connection.recv(1024))
             print(f'\nrefreshed client_data: {client_data}')
@@ -109,6 +105,7 @@ def encode_RESP(message: str):
 #             echo_response(parsed_message)
 
 def echo_response(parsed_message: list[str]):
+    print(f'echo response: {parsed_message}')
     for message in parsed_message:
         if message.lower() == 'echo':
             continue
@@ -121,8 +118,13 @@ def echo_response(parsed_message: list[str]):
         
 
 
-def ping_response():
-    return b'+PONG\r\n'
+def ping_response(parsed_message: list[str]):
+    print(f'ping response: {parsed_message}')
+    for command in parsed_message:
+        print(f'command: {command}')
+
+        if "PING" in str(command):
+            return b'+PONG\r\n'
 
 
 if __name__ == "__main__":
