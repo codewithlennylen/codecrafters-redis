@@ -32,8 +32,8 @@ def handle_connection(connection):
 
             response = action_parser(parsed_message)
 
-            connection.sendall(response)
-            # connection.sendall(pong)
+            if response:
+                connection.sendall(response)
 
 
             
