@@ -38,7 +38,7 @@ def handle_connection(connection):
 
             
 
-            client_data =  str(connection.recv(1024))
+            client_data =  str(connection.recv(1024).decode())
             print(f'\nrefreshed client_data: {client_data}')
 
 def parse_RESP(message: str) -> list[str]:
