@@ -126,10 +126,10 @@ def ping_response():
 
 
 if __name__ == "__main__":
-    # main()
-    message = '*2\r\n$5\r\necho\r\n$5\r\nworld\r\n'
+    main()
+    # message = '*2\r\n$5\r\necho\r\n$5\r\nworld\r\n'
 
-    parsed_message = parse_RESP(message)
+    # parsed_message = parse_RESP(message)
 
-    echo_response(parsed_message)
+    # echo_response(parsed_message)
 
