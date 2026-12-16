@@ -103,10 +103,10 @@ def action_parser(parsed_message: list[str]):
     for message in parsed_message:
         if 'ECHO' in message:
             print('ECHO found in parsed message')
-            echo_response(parsed_message)
+            return echo_response(parsed_message)
         if 'PING' in message:
             print('PING found in parsed message')
-            ping_response(parsed_message)
+            return ping_response(parsed_message)
 
 
 
