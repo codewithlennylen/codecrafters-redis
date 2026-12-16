@@ -12,25 +12,30 @@ def main():
 
     while True:
         # socket_object, client address & port
-        connection, address = server_socket.accept() # wait for client
+        connection, _ = server_socket.accept() # wait for client
 
-        if connection:
-            # connection.sendall(ping_response())
-            client_data = str(connection.recv(1024))
-            print(f'\nclient_data: {client_data}')
+        threading.Thread(target=handle_connection, args=[connection], daemon=True).start()
 
-            while client_data:
 
-                commands = client_data.split('\\n')
-                print(f'commands: {commands}')
-                for command in commands:
-                    print(f'command: {command}')
 
-                    if "PING" in str(command):
-                        connection.sendall(ping_response())
+def handle_connection(connection):
+    if connection:
+        # connection.sendall(ping_response())
+        client_data = str(connection.recv(1024))
+        print(f'\nclient_data: {client_data}')
 
-                client_data =  str(connection.recv(1024))
-                print(f'\nrefreshed client_data: {client_data}')
+        while client_data:
+
+            commands = client_data.split('\\n')
+            print(f'commands: {commands}')
+            for command in commands:
+                print(f'command: {command}')
+
+                if "PING" in str(command):
+                    connection.sendall(ping_response())
+
+            client_data =  str(connection.recv(1024))
+            print(f'\nrefreshed client_data: {client_data}')
 
 
 def ping_response():
