@@ -104,7 +104,7 @@ def action_parser(parsed_message: list[str]):
         if 'ECHO' in message:
             print('ECHO found in parsed message')
             echo_response(parsed_message)
-        elif 'PING' in message:
+        if 'PING' in message:
             print('PING found in parsed message')
             ping_response(parsed_message)
 
@@ -137,7 +137,7 @@ def ping_response(parsed_message: list[str]):
 
 if __name__ == "__main__":
     main()
-    # message = '*2\r\n$5\r\necho\r\n$5\r\nworld\r\n'
+    # message = '*2\r\n$5\r\nECHO\r\n$5\r\nraspberry\r\n'
     # message = '"*1\r\n$4\r\nPING\r\n"'
 
     # parsed_message = parse_RESP(message)
